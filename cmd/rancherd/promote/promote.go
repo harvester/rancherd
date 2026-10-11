@@ -10,7 +10,9 @@ func NewPromote() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "promote",
 		Short: "Promote node",
-		RunE:  p.Run,
+		Long: "Promote a node to control plane\n" +
+			"NOTE: This is not a general purpose command. It is only called by harvester node promote controller",
+		RunE: p.Run,
 	}
 
 	cmd.Flags().BoolVarP(&p.Force, "force", "f", false, "Run bootstrap even if already bootstrapped")

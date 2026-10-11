@@ -10,7 +10,7 @@ func NewUpgrade() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "upgrade",
 		Short: "Upgrade Kubernetes",
-		Long:  "Upgrade Kubernetes. \nNOTE: This is not a generate purpose command. It is only called by harvester node promote controller",
+		Long:  "Upgrade Kubernetes. \nNOTE: This is not a general purpose command. It is only called by harvester upgrade controller to trigger rke2 upgrades",
 		RunE:  u.Run,
 	}
 
