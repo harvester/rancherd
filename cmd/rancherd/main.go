@@ -9,6 +9,7 @@ import (
 	"github.com/harvester/rancherd/cmd/rancherd/gettoken"
 	"github.com/harvester/rancherd/cmd/rancherd/gettpmhash"
 	"github.com/harvester/rancherd/cmd/rancherd/info"
+	"github.com/harvester/rancherd/cmd/rancherd/localcluster"
 	"github.com/harvester/rancherd/cmd/rancherd/probe"
 	"github.com/harvester/rancherd/cmd/rancherd/resetadmin"
 	"github.com/harvester/rancherd/cmd/rancherd/retry"
@@ -33,6 +34,7 @@ func main() {
 		upgrade.NewUpgrade(),
 		info.NewInfo(),
 		gettpmhash.NewGetTPMHash(),
+		localcluster.NewSetLocalClusterConditions(),
 	)
 
 	if err := root.Execute(); err != nil {
