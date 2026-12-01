@@ -119,6 +119,16 @@ func (p *plan) addInstructions(cfg *config.Config, dataDir string) error {
 		return err
 	}
 
+	// Since Rancher v2.16.0, the local cluster only becomes ready when conditions
+	// reported by the multi-cluster-management controllers are True. These
+	// controllers do not run in an embedded Rancher, so we set the conditions
+	// before applying the resources which depend on the Fleet local cluster.
+	if semver.Compare(rancherVersion, "v2.16.0-alpha") >= 0 {
+		if err := p.addInstruction(rancher.ToSetLocalClusterConditionsInstruction(k8sVersion)); err != nil {
+			return err
+		}
+	}
+
 	// If clusterrepo check fails, it waits 5 minutes and retries.
 	// Install harvester-cluster-repo deployment before clusterrepo,
 	// so we can avoid the 5 minutes waiting time.

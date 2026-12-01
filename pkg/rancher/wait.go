@@ -95,3 +95,19 @@ func ToCreateStvAggregationSecret(k8sVersion string) (*applyinator.OneTimeInstru
 	instruction.Command = cmd
 	return instruction, nil
 }
+
+// ToSetLocalClusterConditionsInstruction sets the conditions of the local
+// cluster that an embedded Rancher does not report, see localcluster.SetConditions.
+func ToSetLocalClusterConditionsInstruction(k8sVersion string) (*applyinator.OneTimeInstruction, error) {
+	cmd, err := self.Self()
+	if err != nil {
+		return nil, fmt.Errorf("resolving location of %s: %w", os.Args[0], err)
+	}
+	instruction := &applyinator.OneTimeInstruction{}
+	instruction.Name = "set-local-cluster-conditions"
+	instruction.SaveOutput = true
+	instruction.Args = []string{"set-local-cluster-conditions"}
+	instruction.Env = kubectl.Env(k8sVersion)
+	instruction.Command = cmd
+	return instruction, nil
+}
