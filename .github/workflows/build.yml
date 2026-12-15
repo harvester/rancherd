@@ -30,6 +30,8 @@ jobs:
           rancherd-go-mod-gha-ci
           rancherd-go-build-gha-ci
         builder: default
+        # TEMP: save on PR runs to verify the cache; drop before merge.
+        save: true
 
     # Build binaries and SHA files
     - name: Run make ci
